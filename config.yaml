@@ -1,0 +1,18 @@
+# 本地开发默认：SQLite 文件库（data/cgrc.db）
+# 测试环境由 pytest 设为 memory，见 tests/conftest.py
+
+environment: local
+
+storage:
+  backend: database
+
+database:
+  driver: sqlite
+  path: data/cgrc.db
+  echo: false
+
+redis:
+  enabled: false
+
+server:
+  port: 8000

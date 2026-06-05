@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.coverage
+data/
+*.db
+.env
+.DS_Store
+admin/node_modules/
+.cursor-test-server.pid
+.cursor-test-server.log

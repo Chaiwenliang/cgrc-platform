@@ -1,0 +1,84 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "CGRC: 改完即测 (cursor-ready)",
+      "type": "shell",
+      "command": "./scripts/cursor-ready.sh",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "CGRC: Cursor 浏览器点测",
+      "type": "shell",
+      "command": "CGRC_SKIP_PYTEST=1 ./scripts/cursor-browser-test.sh",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "CGRC: 仅刷新 UI",
+      "type": "shell",
+      "command": "./scripts/cursor-reload-ui.sh",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "CGRC: 启动服务 + 测试数据",
+      "type": "shell",
+      "command": "./scripts/cursor-test-env.sh start",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "CGRC: 打开管理台 (Simple Browser)",
+      "dependsOrder": "sequence",
+      "dependsOn": ["CGRC: 启动服务 + 测试数据"],
+      "type": "shell",
+      "command": "./scripts/cursor-bootstrap-data.sh",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "CGRC: 打开管理台 URL",
+      "type": "vscode",
+      "command": "simpleBrowser.show",
+      "args": ["http://127.0.0.1:8000/admin"],
+      "problemMatcher": []
+    },
+    {
+      "label": "CGRC: 一键浏览器测试",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "CGRC: Cursor 浏览器点测",
+        "CGRC: 打开管理台 URL"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}

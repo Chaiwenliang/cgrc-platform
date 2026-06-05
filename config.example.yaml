@@ -1,0 +1,64 @@
+# CGRC 平台配置
+# 复制为 config.yaml 后修改；环境变量 CGRC_* 可覆盖（优先级更高）
+# 例：CGRC_DATABASE__URL=postgresql+asyncpg://user:pass@localhost/cgrc
+
+environment: local  # local | staging | production
+
+storage:
+  # memory = 进程内临时存储（仅测试/演示）
+  # database = 持久化数据库
+  backend: database
+
+database:
+  # sqlite 适合本地开发与单测；production 请改为 postgresql
+  driver: sqlite
+  # SQLite 相对路径基于项目根目录；也可写绝对路径
+  path: data/cgrc.db
+  # 若设置 url，则忽略 driver/path（用于 PostgreSQL 等）
+  # url: postgresql+asyncpg://cgrc:cgrc@localhost:5432/cgrc
+  echo: false
+  pool_size: 5
+
+redis:
+  enabled: false
+  url: redis://localhost:6379/0
+
+server:
+  host: 0.0.0.0
+  port: 8000
+
+# 治理助手（CAP-29）：平台默认在「模型配置」页 assistant 槽位展示与覆盖；base_url 为空则离线汇总
+assistant:
+  enabled: true
+  base_url: ""
+  api_key: ""
+  model: default
+  timeout_seconds: 60
+  retention_days: 90
+
+# 模型接口（CAP-30）：平台级默认；各 App 可在「模型配置」页覆盖（含治理助手 assistant 槽位）
+models:
+  content_pre_review:
+    enabled: false
+    base_url: ""
+    api_key: ""
+    model: default
+    timeout_seconds: 30
+  content_qc:
+    enabled: false
+    base_url: ""
+    api_key: ""
+    model: default
+    timeout_seconds: 30
+  appeal_pre_review:
+    enabled: false
+    base_url: ""
+    api_key: ""
+    model: default
+    timeout_seconds: 30
+  appeal_qc:
+    enabled: false
+    base_url: ""
+    api_key: ""
+    model: default
+    timeout_seconds: 30

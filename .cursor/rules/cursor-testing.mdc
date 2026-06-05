@@ -1,0 +1,63 @@
+---
+description: CGRC 改完即测 — 必须在 Cursor 内置浏览器验证
+alwaysApply: true
+---
+
+# Cursor 内测试约定（改完即测 + 内置浏览器）
+
+用户偏好：**在 Cursor 内置浏览器里直接测试**，改完刷新即可见效果。
+
+## Agent 完成改动后的必做步骤
+
+### 1. 更新可测环境
+
+```bash
+./scripts/cursor-ready.sh
+```
+
+（仅 UI：`./scripts/cursor-reload-ui.sh`；快速起服务+浏览器：`CGRC_SKIP_PYTEST=1 ./scripts/cursor-browser-test.sh`）
+
+### 2. 用 Cursor Browser 验证（必做，有 UI/管理台改动时）
+
+使用 MCP `cursor-ide-browser`，顺序：
+
+1. `browser_tabs` list — 是否已有 `/admin` 标签
+2. `browser_navigate` → `http://127.0.0.1:8000/admin`
+3. `browser_lock` → `browser_snapshot` — 确认页面非 Connection Failed、顶栏有账号/App 下拉
+4. 必要时 `browser_click` 切换看板 / 用户管理 / App 录入等路由
+5. UI 改动后：`browser_press_key` Refresh 或重新 navigate，再 snapshot
+6. `browser_unlock`
+
+**不得**只跑 pytest 就结束；管理台相关交付必须附带 Browser snapshot 或说明已验证的页面。
+
+### 3. 汇报格式
+
+- pytest：N passed
+- 服务：`http://127.0.0.1:8000/admin` READY / 未 READY
+- Cursor Browser：已打开并 snapshot / 用户需自行刷新
+- 默认数据：`platform-admin` + `app_demo`
+
+## 用户自测（Cursor 内置浏览器）
+
+| 方式 | 操作 |
+|------|------|
+| **让 Agent 打开** | 说「打开管理台」「在 Cursor 浏览器测试」 |
+| **命令面板** | `Cmd+Shift+P` → `Simple Browser: Show` → 粘贴 `http://127.0.0.1:8000/admin` |
+| **任务** | `Cmd+Shift+P` → `Tasks: Run Task` → `CGRC: 改完即测` 或 `CGRC: 在 Cursor 浏览器打开管理台` |
+| **终端** | `./scripts/cursor-browser-test.sh` 后按提示打开 URL |
+
+改 `admin/src` 后：跑 `cursor-reload-ui.sh` → **在已打开的 Browser 标签页刷新**。
+
+## 默认测试数据
+
+- 平台管理员：`platform-admin`
+- App：`app_demo`
+- 审核员：`reviewer-1`（测权限切换）
+
+## 常见问题
+
+- **Connection Failed**：`./scripts/cursor-ready.sh`
+- **500 / 下拉空**：含 schema patch + `./scripts/cursor-bootstrap-data.sh`
+- **页面旧**：UI 需 rebuild；Browser 内硬刷新
+
+详见 `docs/CURSOR-TEST-ENV.md`。
